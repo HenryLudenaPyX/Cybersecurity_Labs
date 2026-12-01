@@ -42,7 +42,7 @@ echo "This is on a filesystem mounted underneath." | sudo tee /srv/nfs/general/s
 ```
 `nohide` applies to disk partitions, not to the directories themselves; for instance, if I have two directories on `/dev/sda1`, this counts as a single volume, and NFS will never hide it—even with `nohide` disabled. That is the reason for this partition.  
 
-![Image in Spanish](assets/nohide.png)  
+![Image in Spanish](/assets/nohide.png)  
 
 Something interesting happens here: before mounting this temporary file system, the folder already contained a file (`secret.txt`), but due to the mounting process, that file becomes temporarily inaccessible.
 For this reason, a new file is created on this `tmpfs` to allow for testing.
@@ -208,7 +208,7 @@ You can even revert to `no_subtree_check`, if desired, to avoid errors.
 
 10. Now it is checked whether `nohide` is active, since the configuration file was set up to make this folder exposed—and indeed it is.
 
-![Image in Spanish](assets/separated_disk.png)
+![Image in Spanish](/assets/separated_disk.png)
 
 ---
 
@@ -216,8 +216,9 @@ You can even revert to `no_subtree_check`, if desired, to avoid errors.
 ``` text
 /srv/nfs/general/secret_nest *(ro,sync,no_subtree_check)
 ```
-And in this way, the files in the hidden directory are no longer exposed, because, as we know, the `secret_nest` directory is a separate partition and, consequently, is not shared.
-![Image in Spanish](assets/hide.png)
+And in this way, the files in the hidden directory are no longer exposed, because, as we know, the `secret_nest` directory is a separate partition and, consequently, is not shared.  
+
+![Image in Spanish](/assets/hide.png)
 
 ---
 #### Phase 3: UID spoofing tests (AUTH_SYS)
@@ -263,7 +264,7 @@ sudo mount -t nfs -o nolock,vers=3 <IP_SERVER_NFS>:/srv/nfs/dev_share /mnt/dev_s
 ```
 If you check the file in the mount now, it shows "permission denied" because we are not the user who owns it.
 
-![Image in Spanish](assets/denying_permissions.png)
+![Image in Spanish](/assets/denying_permissions.png)
 
 ---
 
@@ -281,7 +282,7 @@ cat /mnt/dev_share/audit.txt
 ```
 And this is how the desired content is presented  
 
-![Image in Spanish](Getting_confidential_access.png)
+![Image in Spanish](/assets/Getting_confidential_access.png)
 
 ---
 #### Phase 4: Privilege Escalation Testing (`no_root_squash`)
@@ -314,7 +315,7 @@ sudo chmod 777 /mnt/dev_share/rootbash
 ```
 It should be noted that the resulting terminal is not interactive—it is basic—but it does demonstrate the escalation.
 
-![rootbash File](assets/rootbash.png)
+![rootbash File](/assets/rootbash.png)
 
 **Mitigation:** This can be resolved using `root_squash`—which is typically enabled by default—as it prevents root users from operating as such, forcing them to act as the "nobody" user instead.
 
@@ -363,10 +364,10 @@ touch /mnt/public_upload/kali_file.txt
 ```
 When performing a check from the client, UID 1001 is displayed—the value configured in `/etc/exports` for "nobody" (which has UID 65534 in Linux)—regardless of who created the item.
 
-![Root File](assets/root_file.png)
+![Root File](/assets/root_file.png)
 
 In the case of the server, the result is obviously the same, as it involves a mount of the share.
-![Server Root](assets/server_root.png)
+![Server Root](/assets/server_root.png)
 
 ---
 ## Key Takeaways 
